@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cybershield-postgres
+    environment:
+      POSTGRES_DB: cybershield
+      POSTGRES_USER: cybershield
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+  ganache:
+    image: trufflesuite/ganache:latest
+    container_name: cybershield-ganache
+    command: --chain.chainId 1337 --wallet.totalAccounts 5 --wallet.defaultBalance 100
+    ports:
+      - "127.0.0.1:7545:8545"
+
+  backend:
+    image: python:3.11-slim
+    working_dir: /app/backend
+    command: sh -c "pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://cybershield:${POSTGRES_PASSWORD:-change_me_local}@postgres:5432/cybershield
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change_me_jwt_secret}
+      GANACHE_RPC_URL: http://ganache:8545
+      GANACHE_PRIVATE_KEY: ${GANACHE_PRIVATE_KEY:-}
+      EVIDENCE_CONTRACT_ADDRESS: ${EVIDENCE_CONTRACT_ADDRESS:-}
+    volumes:
+      - ./backend:/app/backend
+      - ./blockchain:/app/blockchain
+      - ./ai_model:/app/ai_model
+    depends_on:
+      - postgres
+      - ganache
+
+volumes:
+  pgdata:

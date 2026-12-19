@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+*.joblib
+*.pt
+*.bin
+ai_model/saved_model/*
+!ai_model/saved_model/README.md
+ai_model/dataset/processed/
+uploads/
+*.pdf
+node_modules/
+dist/
