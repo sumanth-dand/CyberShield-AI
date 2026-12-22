@@ -1,230 +1,421 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Blocks, FileCheck2, Lock, Scale, ShieldCheck, Cpu } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import {
+  ArrowRight,
+  Blocks,
+  BrainCircuit,
+  FileDown,
+  FileText,
+  FolderLock,
+  ScanSearch,
+  Shield,
+  ShieldCheck,
+  UserCheck,
+} from 'lucide-react';
+import { LandingNavbar } from '../components/LandingNavbar';
+import { YouTubeAnalysisSection } from '../components/YouTubeAnalysisSection';
+import { LandingFooter } from '../components/LandingFooter';
+
+const FEATURES = [
+  {
+    title: 'AI Cyberbullying Detection',
+    description:
+      'Analyze comments automatically to surface potentially insulting, harassing, threatening, or hate-related language for attention.',
+    icon: BrainCircuit,
+    accent: 'from-blue-500/20 to-blue-600/10 text-blue-400 border-blue-500/25',
+    href: '/detections',
+    linkLabel: 'Open Detection Lab',
+  },
+  {
+    title: 'Digital Evidence Management',
+    description:
+      'Capture flagged comment records with timestamps and SHA-256 digests inside a structured, searchable evidence vault.',
+    icon: FolderLock,
+    accent: 'from-violet-500/20 to-violet-600/10 text-violet-400 border-violet-500/25',
+    href: '/evidence',
+    linkLabel: 'Open Evidence Vault',
+  },
+  {
+    title: 'Blockchain Evidence Verification',
+    description:
+      'Anchor compact cryptographic hashes on the blockchain ledger so reviewers can check whether a record was altered over time.',
+    icon: Blocks,
+    accent: 'from-blue-500/20 to-violet-500/10 text-blue-300 border-blue-400/25',
+    href: '/blockchain',
+    linkLabel: 'Verify Ledger',
+  },
+  {
+    title: 'Human Admin Review',
+    description:
+      'Empower moderators to review flagged cases carefully, dismiss false positives, and approve records before reporting.',
+    icon: UserCheck,
+    accent: 'from-violet-500/20 to-blue-500/10 text-violet-300 border-violet-400/25',
+    href: '/admin',
+    linkLabel: 'Open Admin Review',
+  },
+];
+
+const STEPS = [
+  {
+    number: '01',
+    title: 'Analyze comments',
+    description:
+      'Submit a YouTube link or browse community discussions to evaluate accessible comments automatically.',
+    icon: ScanSearch,
+  },
+  {
+    number: '02',
+    title: 'Detect harmful content',
+    description:
+      'AI classifies language across non-bullying, insulting, harassment, threatening, and hate-related categories.',
+    icon: BrainCircuit,
+  },
+  {
+    number: '03',
+    title: 'Preserve digital evidence',
+    description:
+      'Flagged comments are saved off-chain with timestamps and SHA-256 hashes anchored for integrity verification.',
+    icon: ShieldCheck,
+  },
+  {
+    number: '04',
+    title: 'Review and generate reports',
+    description:
+      'Human administrators review each case and unlock clean downloadable PDF and JSON evidence reports.',
+    icon: FileDown,
+  },
+];
+
+const VALUES = [
+  {
+    title: 'AI-powered detection',
+    description:
+      'Automated language screening helps spot harmful interactions across large threads quickly while treating predictions as review signals.',
+    icon: BrainCircuit,
+  },
+  {
+    title: 'Secure evidence preservation',
+    description:
+      'Raw message content and personal details stay off public ledgers; cryptographic hashes help verify saved records stay intact.',
+    icon: FolderLock,
+  },
+  {
+    title: 'Human verification',
+    description:
+      'No one is automatically banned or accused. Trained administrators review context and approve or reject every flagged case.',
+    icon: UserCheck,
+  },
+  {
+    title: 'Responsible reporting',
+    description:
+      'Users stay in control of downloading and sharing evidence reports — the platform never files external complaints automatically.',
+    icon: FileText,
+  },
+];
 
 export default function LandingPage() {
-  const { user, systemStatus } = useAuth();
+  const [heroImgError, setHeroImgError] = useState(false);
+
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-[#070B14] text-slate-100">
-      {/* Strict 3-zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B14]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4">
-          <Link
-            to="/"
-            className="text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0"
-          >
-            CyberShield AI
-          </Link>
+    <div id="home" className="min-h-screen bg-[#080F1F] text-white overflow-x-clip">
+      {/* Ambient Background Lighting */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div
+          className="absolute -top-48 left-1/2 h-[640px] w-[1100px] -translate-x-1/2 rounded-full opacity-25 blur-[130px]"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(59,130,246,0.45) 0%, rgba(139,92,246,0.28) 45%, transparent 75%)',
+          }}
+        />
+        <div
+          className="absolute bottom-0 right-0 h-[480px] w-[620px] rounded-full opacity-15 blur-[120px]"
+          style={{
+            background: 'radial-gradient(circle, rgba(139,92,246,0.5) 0%, transparent 70%)',
+          }}
+        />
+      </div>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-            <a href="#pipeline" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
-              Pipeline
-            </a>
-            <a href="#architecture" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
-              Architecture
-            </a>
-            <Link to="/detections" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
-              AI Lab
-            </Link>
-            <Link to="/blockchain" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
-              Blockchain
-            </Link>
-            <Link to="/admin" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
-              SOC Console
-            </Link>
-          </nav>
+      {/* 1. Navigation Bar */}
+      <LandingNavbar onSectionClick={scrollToSection} />
 
-          <div className="shrink-0">
-            <Link
-              to={user ? '/feed' : '/login'}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>{user ? 'Open Feed' : 'Launch Prototype'}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <main>
+        {/* 2. Main Hero Section + 3. Get Started Button */}
+        <section className="relative mx-auto max-w-7xl px-6 pt-14 pb-20 lg:pt-20 lg:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Left Side */}
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-xs font-semibold tracking-[0.14em] text-blue-400">
+                AI-POWERED ONLINE SAFETY
+              </p>
 
-      {/* Hero Split */}
-      <section className="mx-auto max-w-7xl px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-            <p className="text-xs font-medium tracking-wide text-blue-400">
-              CSE-IoT with Blockchain · Academic Research Prototype
-            </p>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-[1.12] [text-wrap:balance]">
-              Tamper-evident cyberbullying triage for digital communities
-            </h1>
-            <p className="text-base text-slate-300 leading-relaxed max-w-xl">
-              CyberShield AI pairs five-category transformer comment classification with canonical
-              SHA-256 evidence hashing, Ganache smart contract anchoring, and human Security
-              Operations review before generating downloadable PDF complaint summaries.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <Link
-                to="/feed"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-500 transition-colors whitespace-nowrap"
-              >
-                <span>Explore Simulated Feed</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/register"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/60 px-5 py-3 text-sm font-medium text-slate-200 hover:bg-slate-800 transition-colors whitespace-nowrap"
-              >
-                <span>Register Test Account</span>
-              </Link>
+              <div className="space-y-4">
+                <h1 className="text-[clamp(2.35rem,4.5vw,3.75rem)] font-extrabold tracking-tight leading-[1.08] text-white [text-wrap:balance]">
+                  Your Safety Matters.{' '}
+                  <span className="bg-gradient-to-r from-blue-400 via-blue-300 to-violet-400 bg-clip-text text-transparent">
+                    Every Click Counts.
+                  </span>
+                </h1>
+                <p className="text-lg sm:text-xl font-medium text-slate-200 tracking-tight">
+                  Together, Let&apos;s Make the Internet Safer.
+                </p>
+              </div>
+
+              <p className="text-base leading-relaxed text-slate-400 max-w-xl">
+                CyberShield AI helps identify cyberbullying, protect people from harmful online
+                interactions and preserve digital evidence for responsible reporting.
+              </p>
+
+              {/* Hero CTAs: Get Started & Learn More */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  to="/register"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-10px_rgba(59,130,246,0.7)] hover:from-blue-400 hover:to-violet-400 transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                >
+                  <span>Get Started</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('features')}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-700/90 bg-[#101B35]/70 px-6 py-3 text-sm font-semibold text-slate-100 hover:border-blue-400/50 hover:bg-[#101B35] transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                >
+                  <span>Learn More</span>
+                </button>
+              </div>
             </div>
-            <div className="pt-2 text-xs text-slate-400 flex flex-wrap items-center gap-2">
-              <span>
-                Classifier:{' '}
-                {systemStatus?.ai_mode === 'gemini-assisted-demo'
-                  ? 'Gemini Demo Mode'
-                  : 'Heuristic Demo Mode'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                Ledger:{' '}
-                {systemStatus?.chain_mode === 'ganache-live'
-                  ? 'Ganache RPC Connected'
-                  : 'Local Demo Ledger'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>Human Review Required</span>
+
+            {/* Right Side Cybersecurity Shield Illustration */}
+            <div className="lg:col-span-6 relative">
+              <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-blue-500/20 via-transparent to-violet-500/20 blur-2xl opacity-70" />
+              <div className="relative overflow-hidden rounded-3xl bg-[#080F1F]">
+                {!heroImgError ? (
+                  <img
+                    src="/src/assets/images/hero_shield_protection_1797787072893.jpg"
+                    alt="Glowing digital shield protecting people from harmful online messages"
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImgError(true)}
+                    className="hero-glow-edge w-full aspect-[4/3] object-cover transition-transform duration-500 hover:scale-[1.015]"
+                  />
+                ) : (
+                  <div className="flex w-full aspect-[4/3] flex-col items-center justify-center gap-4 rounded-3xl border border-slate-800/80 bg-gradient-to-br from-[#101B35] via-[#0B1428] to-[#161233] p-8 text-center">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/25 to-violet-500/25 border border-blue-400/30 text-blue-300 shadow-[0_0_60px_-10px_rgba(59,130,246,0.6)]">
+                      <Shield className="h-12 w-12" strokeWidth={1.6} />
+                    </div>
+                    <p className="text-sm font-medium text-slate-300 max-w-xs">
+                      Intelligent digital protection for safer, more respectful online spaces.
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
+        </section>
 
-          <div className="lg:col-span-6 flex">
-            <div className="glass-surface relative w-full overflow-hidden rounded-xl min-h-[280px] lg:min-h-[380px] flex items-center justify-center">
-              <img
-                src="/src/assets/images/hero_cybershield_soc_1797011721931.jpg"
-                alt="CyberShield AI cryptographic evidence lattice and neural text classification mesh"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+        {/* 4. Dedicated YouTube Comment Analysis Section (directly below Hero & Get Started) */}
+        <YouTubeAnalysisSection />
+
+        {/* 5. Features Section */}
+        <section id="features" className="scroll-mt-20 border-t border-slate-800/70 py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="max-w-2xl space-y-3 mb-14">
+              <p className="text-xs font-semibold tracking-[0.12em] text-blue-400">
+                Core Capabilities
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
+                Everything You Need for Safer Communities
+              </h2>
+              <p className="text-base text-slate-400 leading-relaxed">
+                Practical tools designed to detect harmful behavior, preserve tamper-evident
+                records, and support fair human review.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {FEATURES.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <div
+                    key={feature.title}
+                    className="landing-card rounded-2xl p-6 flex flex-col justify-between gap-6"
+                  >
+                    <div className="space-y-4">
+                      <div
+                        className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border bg-gradient-to-br ${feature.accent}`}
+                      >
+                        <Icon className="h-5 w-5" strokeWidth={1.9} />
+                      </div>
+                      <div className="space-y-2">
+                        <h3 className="text-lg font-semibold text-white">{feature.title}</h3>
+                        <p className="text-sm leading-relaxed text-slate-400">
+                          {feature.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Link
+                      to={feature.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors w-fit"
+                    >
+                      <span>{feature.linkLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. How It Works */}
+        <section
+          id="how-it-works"
+          className="scroll-mt-20 border-t border-slate-800/70 bg-[#0A1326]/65 py-20 lg:py-24"
+        >
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="max-w-2xl space-y-3 mb-16">
+              <p className="text-xs font-semibold tracking-[0.12em] text-violet-400">
+                How It Works
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
+                From Comment Analysis to Actionable Reports
+              </h2>
+              <p className="text-base text-slate-400 leading-relaxed">
+                Every flagged comment follows a clear four-step workflow designed for accuracy,
+                transparency, and accountability.
+              </p>
+            </div>
+
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="hidden lg:block absolute top-7 left-[calc(12.5%)] right-[calc(12.5%)] h-[2px] bg-gradient-to-r from-blue-500/40 via-violet-500/50 to-blue-500/40"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B14]/85 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-200">
-                <span className="font-mono">EvidenceRegistry.sol · SHA-256 Digest Anchor</span>
-                <span className="font-mono text-blue-300">5-Class NLP Triage</span>
+              <div
+                aria-hidden="true"
+                className="lg:hidden absolute top-7 bottom-7 left-7 w-[2px] bg-gradient-to-b from-blue-500/40 via-violet-500/50 to-blue-500/40"
+              />
+
+              <ol className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-6">
+                {STEPS.map((step) => {
+                  const Icon = step.icon;
+                  return (
+                    <li
+                      key={step.number}
+                      className="relative flex lg:flex-col items-start gap-5 lg:gap-6"
+                    >
+                      <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-blue-400/35 bg-[#101B35] text-blue-300 shadow-[0_8px_24px_-8px_rgba(59,130,246,0.45)]">
+                        <Icon className="h-6 w-6" strokeWidth={1.8} />
+                      </div>
+                      <div className="space-y-2 pt-1 lg:pt-0">
+                        <p className="text-xs font-semibold tabular-nums tracking-wider text-slate-400">
+                          Step {step.number}
+                        </p>
+                        <h3 className="text-lg font-semibold text-white leading-snug">
+                          {step.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-slate-400">
+                          {step.description}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Why CyberShield AI? */}
+        <section id="about" className="scroll-mt-20 border-t border-slate-800/70 py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-5 space-y-5">
+                <p className="text-xs font-semibold tracking-[0.12em] text-blue-400">
+                  Why CyberShield AI?
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
+                  Built around care, clarity, and accountable review
+                </h2>
+                <p className="text-base leading-relaxed text-slate-400">
+                  Online safety software should be transparent about how it works. CyberShield AI
+                  combines modern detection assistance with human oversight so communities can
+                  respond thoughtfully without over-automating sensitive decisions.
+                </p>
+                <p className="text-xs leading-relaxed text-slate-500 pt-2">
+                  Academic safety prototype notice: AI classifications assist human review and do
+                  not guarantee protection, determine guilt, or replace official authorities.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {VALUES.map((val) => {
+                  const Icon = val.icon;
+                  return (
+                    <div key={val.title} className="landing-card rounded-2xl p-6 space-y-3">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700/80 bg-[#101B35] text-blue-400">
+                        <Icon className="h-5 w-5" strokeWidth={1.85} />
+                      </div>
+                      <h3 className="text-lg font-semibold text-white">{val.title}</h3>
+                      <p className="text-sm leading-relaxed text-slate-400">{val.description}</p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 4-column Pipeline Strip directly below hero */}
-        <div id="pipeline" className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            {
-              step: '01. Text & Video Feed',
-              desc: 'Simulated users publish posts, upload validated videos, and discuss threads.',
-              icon: Lock,
-            },
-            {
-              step: '02. Five-Class Detection',
-              desc: 'Comments are scored across Non-bullying, Insult, Harassment, Threat, and Hate.',
-              icon: Cpu,
-            },
-            {
-              step: '03. SHA-256 & Ganache',
-              desc: 'Canonical digests are hashed off-chain and anchored with zero PII on-chain.',
-              icon: Blocks,
-            },
-            {
-              step: '04. SOC Review & PDF',
-              desc: 'Moderators audit cases and unlock formal PDF evidence packets for affected users.',
-              icon: FileCheck2,
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.step} className="glass-surface rounded-xl p-5 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-slate-100">{item.step}</h2>
-                  <Icon className="h-4 w-4 text-blue-400 shrink-0" />
+        {/* 8. Final Call to Action */}
+        <section className="py-20 lg:py-28">
+          <div className="mx-auto max-w-5xl px-6">
+            <div className="relative overflow-hidden rounded-3xl border border-blue-400/20 bg-gradient-to-br from-[#101B35] via-[#0E1832] to-[#171235] px-8 py-14 sm:px-14 sm:py-18 text-center shadow-[0_30px_80px_-30px_rgba(59,130,246,0.3)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[520px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
+                style={{
+                  background:
+                    'linear-gradient(90deg, rgba(59,130,246,0.7) 0%, rgba(139,92,246,0.7) 100%)',
+                }}
+              />
+
+              <div className="relative z-10 mx-auto max-w-2xl space-y-6">
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
+                  Together, We Can Make the Internet Safer.
+                </h2>
+                <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+                  Join CyberShield AI to analyze online conversations, preserve evidence
+                  responsibly, and support respectful digital communities.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                  <Link
+                    to="/register"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_-10px_rgba(139,92,246,0.65)] hover:from-blue-400 hover:to-violet-400 transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                  >
+                    <span>Join CyberShield AI</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to="/login"
+                    className="inline-flex min-h-[48px] items-center justify-center px-5 py-3 text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap"
+                  >
+                    Already have an account? Login
+                  </Link>
                 </div>
-                <p className="text-sm text-slate-400 leading-relaxed">{item.desc}</p>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Architecture & Safeguards */}
-      <section id="architecture" className="border-t border-slate-800/80 bg-[#0A101E]/60 py-16">
-        <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-5 space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50 [text-wrap:balance]">
-              Built for privacy, auditability, and human-in-the-loop governance
-            </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Raw comment text, public platform handles, and passwords never touch the blockchain.
-              Only the case identifier and deterministic 256-bit cryptographic digest are anchored
-              via the Solidity smart contract.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-3">
-              <Link
-                to="/analytics"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800 transition-colors"
-              >
-                <span>View Evaluation & Analytics</span>
-              </Link>
-              <Link
-                to="/evidence"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800 transition-colors"
-              >
-                <span>Inspect Evidence Vault</span>
-              </Link>
             </div>
           </div>
+        </section>
+      </main>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="glass-surface rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-slate-100 font-semibold text-sm">
-                <ShieldCheck className="h-4 w-4 text-indigo-400" />
-                <span>No Automated Sanctions</span>
-              </div>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                AI classifications serve strictly as moderation signals. Users are never
-                automatically banned or declared guilty without human review.
-              </p>
-            </div>
-
-            <div className="glass-surface rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-slate-100 font-semibold text-sm">
-                <Scale className="h-4 w-4 text-blue-400" />
-                <span>User-Controlled PDF Export</span>
-              </div>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                After administrator approval, affected users may download a cryptographically
-                verified PDF evidence packet for independent external reporting.
-              </p>
-            </div>
-
-            <div className="glass-surface rounded-xl p-5 space-y-2 sm:col-span-2">
-              <p className="text-xs font-semibold text-amber-300">Academic Research Notice</p>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                This application is an educational prototype. When fine-tuned PyTorch BERT weights
-                or a live Ganache RPC node are not connected, the platform operates transparently in
-                Demo Mode without fabricating model accuracy metrics or external authority filings.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-slate-800/80 py-8 px-6">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <span>CyberShield AI · CSE-IoT with Blockchain Mini-Project</span>
-          <div className="flex flex-wrap gap-5">
-            <Link to="/feed" className="hover:text-slate-200">Social Feed</Link>
-            <Link to="/detections" className="hover:text-slate-200">AI Results</Link>
-            <Link to="/evidence" className="hover:text-slate-200">Evidence</Link>
-            <Link to="/admin" className="hover:text-slate-200">Admin SOC</Link>
-          </div>
-        </div>
-      </footer>
+      {/* 9. Footer */}
+      <LandingFooter />
     </div>
   );
 }
